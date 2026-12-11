@@ -10,7 +10,7 @@ const NEXT_STATUS_BY_STATUS: Record<SeatStatus, SeatStatus | null> = {
   reserved: null,
 }
 
-function getRowLabel(rowIndex: number): string {
+export function getRowLabel(rowIndex: number): string {
   return String.fromCharCode('A'.charCodeAt(0) + rowIndex)
 }
 

@@ -1,13 +1,4 @@
-import { SEAT_COLORS } from '../scene/seatAppearance'
-import type { SeatStatus } from '../scene/types'
-
-const SEAT_STATUS_LABELS: Record<SeatStatus, string> = {
-  available: 'Disponible',
-  selected: 'Sélectionné',
-  reserved: 'Réservé',
-}
-
-const SEAT_LEGEND_ORDER: readonly SeatStatus[] = ['available', 'selected', 'reserved']
+import { SEAT_COLORS, SEAT_LEGEND_ORDER, SEAT_STATUS_LABELS } from '../scene/seatAppearance'
 
 type BookingOverlayProps = {
   selectedCount: number

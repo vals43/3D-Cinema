@@ -39,6 +39,7 @@ body {
   position: absolute;
   top: 24px;
   left: 28px;
+  z-index: 2;
   pointer-events: none;
 }
 
@@ -65,8 +66,9 @@ body {
 
 .seat-view {
   position: absolute;
-  top: 24px;
+  top: 84px;
   right: 28px;
+  z-index: 3;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -117,6 +119,7 @@ body {
   position: absolute;
   left: 50%;
   bottom: 24px;
+  z-index: 3;
   transform: translateX(-50%);
   display: flex;
   flex-direction: column;
@@ -195,7 +198,192 @@ body {
   cursor: not-allowed;
 }
 
+.view-switch {
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  z-index: 3;
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  background: rgba(13, 16, 23, 0.82);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.view-switch__option {
+  padding: 7px 13px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: #9aa3b6;
+  background: transparent;
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.view-switch__option:hover {
+  color: #e8ebf3;
+}
+
+.view-switch__option[aria-pressed='true'] {
+  color: #0b0d12;
+  background: #e8ebf3;
+}
+
+.view-switch__option:focus-visible {
+  outline: 2px solid #9db8ff;
+  outline-offset: 2px;
+}
+
+.seat-map {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 20px 180px;
+  background:
+    radial-gradient(ellipse at 50% 18%, rgba(120, 80, 96, 0.18), transparent 55%),
+    rgba(7, 8, 11, 0.94);
+  backdrop-filter: blur(10px);
+  overflow: auto;
+}
+
+.seat-map__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(14px, 2.2vh, 22px);
+  width: min(540px, 100%);
+  padding: clamp(18px, 3vh, 30px) clamp(14px, 3vw, 32px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  background: rgba(13, 16, 23, 0.7);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+
+.seat-map__screen-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.seat-map__screen {
+  width: min(420px, 78%);
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #c8d6ff 15%, #eef3ff 50%, #c8d6ff 85%, transparent);
+  box-shadow: 0 16px 50px rgba(157, 184, 255, 0.4);
+}
+
+.seat-map__screen-label {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #8b93a7;
+}
+
+.seat-map__rows {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(5px, 0.9vh, 9px);
+}
+
+.seat-map__row {
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 1.2vw, 12px);
+}
+
+.seat-map__row-label {
+  width: 12px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: #697287;
+}
+
+.seat-map__seats {
+  display: flex;
+  gap: clamp(4px, 0.7vw, 8px);
+}
+
+.seat-map__seat {
+  width: clamp(22px, 6.4vw, 34px);
+  aspect-ratio: 1 / 0.95;
+  padding: 0;
+  border: 0;
+  border-radius: 8px 8px 5px 5px;
+  font: inherit;
+  font-size: clamp(9px, 0.9vw, 11px);
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  box-shadow: inset 0 -0.28em 0 rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    filter 0.15s ease;
+}
+
+.seat-map__seat:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.2);
+}
+
+.seat-map__seat:focus-visible {
+  outline: 2px solid #9db8ff;
+  outline-offset: 2px;
+}
+
+.seat-map__seat:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.seat-map__seat[aria-pressed='true'] {
+  box-shadow:
+    inset 0 -0.28em 0 rgba(0, 0, 0, 0.28),
+    0 0 0 2px rgba(90, 212, 140, 0.45);
+}
+
 @media (max-width: 560px) {
+  .app__header {
+    top: 18px;
+    left: 18px;
+  }
+
+  .view-switch {
+    top: 18px;
+    right: 18px;
+  }
+
+  .seat-view {
+    top: 74px;
+    right: 18px;
+    left: 18px;
+  }
+
+  .seat-map {
+    padding: 92px 12px 190px;
+  }
+
+  .seat-map__content {
+    padding: 16px 12px;
+    border-radius: 18px;
+  }
+
   .app__title {
     font-size: 22px;
   }
@@ -211,5 +399,17 @@ body {
 
   .booking__button {
     width: 100%;
+  }
+}
+
+@media (max-height: 640px) {
+  .seat-map {
+    padding: 82px 20px 172px;
+  }
+
+  .seat-map__content {
+    gap: 12px;
+    padding-top: 14px;
+    padding-bottom: 14px;
   }
 }
