@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useCursor } from '@react-three/drei'
 import type { ThreeEvent } from '@react-three/fiber'
 import { SEAT_COLORS } from './seatAppearance'
@@ -10,14 +10,22 @@ const CLICK_DRAG_TOLERANCE = 4
 type SeatProps = {
   seat: SeatModel
   position: [number, number, number]
+  interactive: boolean
   onToggle: (seatId: string) => void
 }
 
-export function Seat({ seat, position, onToggle }: SeatProps) {
+export function Seat({ seat, position, interactive, onToggle }: SeatProps) {
   const [isHovered, setIsHovered] = useState(false)
-  const isHighlighted = isHovered && isSeatSelectable(seat)
+  const isHighlighted = interactive && isHovered && isSeatSelectable(seat)
 
   useCursor(isHighlighted)
+
+  useEffect(() => {
+    if (!interactive) {
+      setIsHovered(false)
+    }
+  }, [interactive])
+
 
   function handlePointerOver(event: ThreeEvent<PointerEvent>) {
     event.stopPropagation()
@@ -53,9 +61,9 @@ export function Seat({ seat, position, onToggle }: SeatProps) {
     <group
       position={position}
       rotation={[0, Math.PI, 0]}
-      onPointerOver={handlePointerOver}
-      onPointerOut={handlePointerOut}
-      onClick={handleClick}
+      onPointerOver={interactive ? handlePointerOver : undefined}
+      onPointerOut={interactive ? handlePointerOut : undefined}
+      onClick={interactive ? handleClick : undefined}
     >
       <mesh castShadow receiveShadow position={[0, 0.16, 0.02]}>
         <boxGeometry args={[0.68, 0.32, 0.5]} />

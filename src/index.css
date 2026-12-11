@@ -63,6 +63,56 @@ body {
   color: #a8b0c2;
 }
 
+.seat-view {
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  background: rgba(13, 16, 23, 0.82);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.seat-view__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.seat-view__hint {
+  margin: 0;
+  font-size: 12px;
+  color: #9aa3b6;
+}
+
+.seat-view__leave {
+  align-self: flex-start;
+  margin-top: 8px;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: #e8ebf3;
+  background: transparent;
+  cursor: pointer;
+}
+
+.seat-view__leave:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.seat-view__leave:focus-visible {
+  outline: 2px solid #9db8ff;
+  outline-offset: 3px;
+}
+
 .booking {
   position: absolute;
   left: 50%;

@@ -1,6 +1,9 @@
+import { useLayoutEffect } from 'react'
 import { OrbitControls } from '@react-three/drei'
+import { useThree } from '@react-three/fiber'
 import { BackSide } from 'three'
 import { Seat } from './Seat'
+import { SeatedCamera } from './SeatedCamera'
 import type { Seat as SeatModel } from './types'
 
 const SEAT_SPACING = 1
@@ -18,10 +21,16 @@ const ROOM_CENTER_Z = 0.5
 const ROOM_BACK_Z = 7.9
 const ROOM_COLOR = '#171a21'
 const SCREEN_Z = -6.85
+const SCREEN_CENTER_Y = 2.5
+const SEATED_EYE_HEIGHT = 1.15
 const CURTAIN_X_POSITIONS = [-4.7, 4.7]
+
+export const OVERVIEW_CAMERA_POSITION: [number, number, number] = [0, 4.4, -5.8]
+export const OVERVIEW_TARGET: [number, number, number] = [0, 0.4, 3]
 
 type CinemaRoomProps = {
   seats: readonly SeatModel[]
+  seatedSeatId: string | null
   onToggleSeat: (seatId: string) => void
 }
 
@@ -33,11 +42,43 @@ function getRowElevation(row: number): number {
   return (row - 1) * STEP_HEIGHT
 }
 
-export function CinemaRoom({ seats, onToggleSeat }: CinemaRoomProps) {
+export function CinemaRoom({ seats, seatedSeatId, onToggleSeat }: CinemaRoomProps) {
+  const { camera } = useThree()
   const rowNumbers = [...new Set(seats.map((seat) => seat.row))].sort((first, second) => first - second)
   const seatNumbers = seats.map((seat) => seat.number)
   const seatsPerRow = seatNumbers.length === 0 ? 0 : Math.max(...seatNumbers)
   const firstSeatX = -((seatsPerRow - 1) * SEAT_SPACING) / 2
+  const seatedSeat = seats.find((seat) => seat.id === seatedSeatId) ?? null
+  const isSeated = seatedSeat !== null
+
+  function getSeatPosition(seat: SeatModel): [number, number, number] {
+    return [
+      firstSeatX + (seat.number - 1) * SEAT_SPACING,
+      getRowElevation(seat.row),
+      getRowZ(seat.row),
+    ]
+  }
+
+  function buildSeatedView(seat: SeatModel) {
+    const [x, baseY, z] = getSeatPosition(seat)
+    const eyeY = baseY + SEATED_EYE_HEIGHT
+
+    return {
+      eyePosition: [x, eyeY, z] as [number, number, number],
+      screenPitch: Math.atan2(SCREEN_CENTER_Y - eyeY, z - SCREEN_Z),
+    }
+  }
+
+  const seatedView = seatedSeat === null ? null : buildSeatedView(seatedSeat)
+
+  useLayoutEffect(() => {
+    if (isSeated) {
+      return
+    }
+
+    camera.position.set(...OVERVIEW_CAMERA_POSITION)
+    camera.lookAt(...OVERVIEW_TARGET)
+  }, [camera, isSeated])
 
   return (
     <>
@@ -120,21 +161,27 @@ export function CinemaRoom({ seats, onToggleSeat }: CinemaRoomProps) {
         )
       })}
 
+      {seatedView !== null && seatedSeat !== null && (
+        <SeatedCamera
+          key={seatedSeat.id}
+          eyePosition={seatedView.eyePosition}
+          screenPitch={seatedView.screenPitch}
+        />
+      )}
+
       {seats.map((seat) => (
         <Seat
           key={seat.id}
           seat={seat}
-          position={[
-            firstSeatX + (seat.number - 1) * SEAT_SPACING,
-            getRowElevation(seat.row),
-            getRowZ(seat.row),
-          ]}
+          position={getSeatPosition(seat)}
+          interactive={!isSeated}
           onToggle={onToggleSeat}
         />
       ))}
 
       <OrbitControls
-        target={[0, 0.4, 3]}
+        enabled={!isSeated}
+        target={OVERVIEW_TARGET}
         minDistance={5}
         maxDistance={12}
         minPolarAngle={Math.PI / 4}
