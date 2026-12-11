@@ -18,18 +18,28 @@ function makeSeat(overrides: Partial<Seat> = {}): Seat {
 }
 
 describe('createSeats', () => {
-  it('creates the eight seats of row A', () => {
-    const seatIds = createSeats().map((seat) => seat.id)
+  it('creates four rows of eight seats', () => {
+    const seats = createSeats()
+    const expectedIds = ['A', 'B', 'C', 'D'].flatMap((rowLabel) =>
+      Array.from({ length: 8 }, (_, index) => `${rowLabel}${index + 1}`),
+    )
 
-    expect(seatIds).toEqual(['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8'])
+    expect(seats).toHaveLength(32)
+    expect(seats.map((seat) => seat.id)).toEqual(expectedIds)
   })
 
-  it('pre-reserves seats 2 and 7 only', () => {
-    const reservedNumbers = createSeats()
-      .filter((seat) => seat.status === 'reserved')
-      .map((seat) => seat.number)
+  it('assigns each seat to its row and number', () => {
+    const thirdRow = createSeats().filter((seat) => seat.row === 3)
 
-    expect(reservedNumbers).toEqual([2, 7])
+    expect(thirdRow.map((seat) => seat.number)).toEqual([1, 2, 3, 4, 5, 6, 7, 8])
+  })
+
+  it('pre-reserves the configured seats only', () => {
+    const reservedIds = createSeats()
+      .filter((seat) => seat.status === 'reserved')
+      .map((seat) => seat.id)
+
+    expect(reservedIds).toEqual(['A2', 'A7', 'B4', 'C6', 'D3', 'D8'])
   })
 })
 

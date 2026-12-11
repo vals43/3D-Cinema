@@ -21,7 +21,7 @@ export default function App() {
 
   return (
     <main className="app">
-      <Canvas shadows camera={{ position: [0, 3.4, -5.8], fov: 35 }} dpr={[1, 2]}>
+      <Canvas shadows camera={{ position: [0, 4.4, -5.8], fov: 45 }} dpr={[1, 2]}>
         <CinemaRoom seats={seats} onToggleSeat={handleToggleSeat} />
       </Canvas>
 

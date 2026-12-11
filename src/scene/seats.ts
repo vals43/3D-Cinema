@@ -1,8 +1,8 @@
 import type { Seat, SeatStatus } from './types'
 
+const ROW_COUNT = 4
 const SEATS_PER_ROW = 8
-const PRE_RESERVED_NUMBERS = new Set([2, 7])
-const FIRST_ROW_LABEL = 'A'
+const PRE_RESERVED_IDS = new Set(['A2', 'A7', 'B4', 'C6', 'D3', 'D8'])
 
 const NEXT_STATUS_BY_STATUS: Record<SeatStatus, SeatStatus | null> = {
   available: 'selected',
@@ -10,17 +10,26 @@ const NEXT_STATUS_BY_STATUS: Record<SeatStatus, SeatStatus | null> = {
   reserved: null,
 }
 
-export function createSeats(): readonly Seat[] {
-  return Array.from({ length: SEATS_PER_ROW }, (_, index) => {
-    const number = index + 1
+function getRowLabel(rowIndex: number): string {
+  return String.fromCharCode('A'.charCodeAt(0) + rowIndex)
+}
 
-    return {
-      id: `${FIRST_ROW_LABEL}${number}`,
-      row: 1,
-      number,
-      status: PRE_RESERVED_NUMBERS.has(number) ? 'reserved' : 'available',
-    }
-  })
+export function createSeats(): readonly Seat[] {
+  return Array.from({ length: ROW_COUNT }, (_, rowIndex) =>
+    Array.from({ length: SEATS_PER_ROW }, (_, seatIndex) => {
+      const row = rowIndex + 1
+      const number = seatIndex + 1
+      const id = `${getRowLabel(rowIndex)}${number}`
+      const status: SeatStatus = PRE_RESERVED_IDS.has(id) ? 'reserved' : 'available'
+
+      return {
+        id,
+        row,
+        number,
+        status,
+      }
+    }),
+  ).flat()
 }
 
 export function isSeatSelectable(seat: Seat): boolean {
