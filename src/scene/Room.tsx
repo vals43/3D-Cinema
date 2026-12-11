@@ -152,7 +152,7 @@ export function Room() {
           key={side}
           receiveShadow
           position={[(side * ROOM_WIDTH) / 2, ROOM_HEIGHT / 2, ROOM_CENTER_Z]}
-          rotation={[0, side * (Math.PI / 2), 0]}
+          rotation={[0, -side * (Math.PI / 2), 0]}
         >
           <planeGeometry args={[ROOM_DEPTH, ROOM_HEIGHT]} />
           <meshStandardMaterial color={SIDE_WALL_COLOR} roughness={0.95} />
@@ -176,7 +176,7 @@ export function Room() {
             <mesh
               key={panelZ}
               position={[side * (ROOM_WIDTH / 2 - WALL_INSET), 2, panelZ]}
-              rotation={[0, side * (Math.PI / 2), 0]}
+              rotation={[0, -side * (Math.PI / 2), 0]}
             >
               <planeGeometry args={[2.4, 3.2]} />
               <meshStandardMaterial color={PANEL_COLOR} roughness={0.9} />
