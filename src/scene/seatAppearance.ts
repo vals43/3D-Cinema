@@ -1,9 +1,9 @@
 import type { SeatStatus } from '../scene/types'
 
 export const SEAT_COLORS: Record<SeatStatus, string> = {
-  available: '#4f5b6b',
-  selected: '#2f9e44',
-  reserved: '#c92a2a',
+  available: '#4f5c6e',
+  selected: '#d9a94f',
+  reserved: '#b23a42',
 }
 
 export const SEAT_STATUS_LABELS: Record<SeatStatus, string> = {

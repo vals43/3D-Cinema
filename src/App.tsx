@@ -12,7 +12,7 @@ export default function App() {
   const [seats, setSeats] = useState<readonly Seat[]>(createSeats)
   const [seatedSeatId, setSeatedSeatId] = useState<string | null>(null)
   const [viewMode, setViewMode] = useState<ViewMode>('3d')
-  const selectedCount = seats.filter((seat) => seat.status === 'selected').length
+  const selectedSeatIds = seats.filter((seat) => seat.status === 'selected').map((seat) => seat.id)
   const seatedSeat = seats.find((seat) => seat.id === seatedSeatId) ?? null
 
   useEffect(() => {
@@ -61,7 +61,7 @@ export default function App() {
   }
 
   return (
-    <main className="app">
+    <main className={seatedSeat === null ? 'app' : 'app app--seated'}>
       <Canvas shadows camera={{ position: OVERVIEW_CAMERA_POSITION, fov: 45 }} dpr={[1, 2]}>
         <CinemaRoom
           seats={seats}
@@ -70,31 +70,32 @@ export default function App() {
         />
       </Canvas>
 
-      {viewMode === '2d' && <SeatMap2D seats={seats} onToggleSeat={handleToggleSeat} />}
-
       <header className="app__header">
-        <p className="app__eyebrow">Cinéma 3D</p>
         <h1 className="app__title">Salle 1</h1>
-        <p className="app__hint">
-          {viewMode === '3d'
-            ? 'Cliquez sur un siège pour vous asseoir et le sélectionner'
-            : 'Sélectionnez vos places sur le plan'}
-        </p>
+        {seatedSeat === null && (
+          <p className="app__hint">
+            {viewMode === '3d'
+              ? 'Choisissez un siège pour vous asseoir'
+              : 'Sélectionnez vos places sur le plan'}
+          </p>
+        )}
       </header>
 
       <ViewModeSwitch viewMode={viewMode} onChange={handleViewModeChange} />
 
       {seatedSeat !== null && (
         <aside className="seat-view">
-          <p className="seat-view__title">Siège {seatedSeat.id}</p>
-          <p className="seat-view__hint">Glissez pour regarder autour de vous (±60°)</p>
+          <h2 className="seat-view__title">Siège {seatedSeat.id}</h2>
+          <p className="seat-view__hint">Glissez pour regarder autour de vous (±60°)</p>
           <button className="seat-view__leave" type="button" onClick={handleLeaveSeat}>
             Quitter le siège
           </button>
         </aside>
       )}
 
-      <BookingOverlay selectedCount={selectedCount} onReserve={handleReserveSeats} />
+      {viewMode === '2d' && <SeatMap2D seats={seats} onToggleSeat={handleToggleSeat} />}
+
+      <BookingOverlay selectedSeatIds={selectedSeatIds} onReserve={handleReserveSeats} />
     </main>
   )
 }

@@ -36,8 +36,8 @@ export function SeatMap2D({ seats, onToggleSeat }: SeatMap2DProps) {
     <section className="seat-map" aria-label="Plan des sièges">
       <div className="seat-map__content">
         <div className="seat-map__screen-area">
-          <div className="seat-map__screen" aria-hidden="true" />
           <p className="seat-map__screen-label">Écran</p>
+          <div className="seat-map__screen" aria-hidden="true" />
         </div>
 
         <div className="seat-map__rows">

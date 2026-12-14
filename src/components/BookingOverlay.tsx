@@ -1,7 +1,7 @@
 import { SEAT_COLORS, SEAT_LEGEND_ORDER, SEAT_STATUS_LABELS } from '../scene/seatAppearance'
 
 type BookingOverlayProps = {
-  selectedCount: number
+  selectedSeatIds: readonly string[]
   onReserve: () => void
 }
 
@@ -14,7 +14,9 @@ function formatSelectionCount(selectedCount: number): string {
   return `${selectedCount} siège${plural} sélectionné${plural}`
 }
 
-export function BookingOverlay({ selectedCount, onReserve }: BookingOverlayProps) {
+export function BookingOverlay({ selectedSeatIds, onReserve }: BookingOverlayProps) {
+  const selectedCount = selectedSeatIds.length
+
   return (
     <footer className="booking">
       <ul className="booking__legend">
@@ -30,19 +32,21 @@ export function BookingOverlay({ selectedCount, onReserve }: BookingOverlayProps
         ))}
       </ul>
 
-      <div className="booking__actions">
+      <div className="booking__selection">
         <p className="booking__count" aria-live="polite">
           {formatSelectionCount(selectedCount)}
         </p>
-        <button
-          className="booking__button"
-          type="button"
-          onClick={onReserve}
-          disabled={selectedCount === 0}
-        >
-          Réserver
-        </button>
+        <p className="booking__seats">{selectedSeatIds.join(', ')}</p>
       </div>
+
+      <button
+        className="booking__button"
+        type="button"
+        onClick={onReserve}
+        disabled={selectedCount === 0}
+      >
+        Réserver
+      </button>
     </footer>
   )
 }
